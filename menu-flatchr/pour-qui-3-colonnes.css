@@ -1,0 +1,13 @@
+/* Menu « Pour qui ? » : 9 secteurs sur 3 colonnes (ordinateur uniquement).
+   À coller à la fin du CSS du module header (ou du child.css du thème enfant).
+   Sur mobile (< 992px), le menu reste sur 1 colonne comme aujourd'hui. */
+@media only screen and (min-width: 992px) {
+  .header nav.main-menu .mega-menu.sub-menu.two-col {
+    max-width: none;
+    width: min(940px, calc(100vw - 48px));
+    margin-left: -340px;
+  }
+  .header nav.main-menu .mega-menu.sub-menu.two-col .mm-wrap.two-col {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
