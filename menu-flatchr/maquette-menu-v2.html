@@ -1,0 +1,246 @@
+<title>Menu Flatchr v2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@500;600;700&display=swap">
+<style>
+/* Maquette du menu (surface « site » toujours claire) + revue des changements (suit le thème) */
+:root{
+  --bg:#F4F7FA;--card:#FFFFFF;--fg:#182534;--mute:#5B6E84;--line:#DEE5ED;--teal:#01AEC8;--teal-ink:#016D7D;--orange:#FF9C11;--orange-ink:#B86A00;--tint:#E6F8FB;--warn:#FFF4E7;
+  --site-bg:#FFFFFF;--site-fg:#182534;--site-mute:#6B7F93;--site-line:#E3E9EF;--site-teal:#01AEC8;--site-hover:#E6F8FB;
+  --display:Poppins,"Segoe UI",system-ui,sans-serif;--body:Lato,"Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1923;--card:#172433;--fg:#E8EEF4;--mute:#9DB0C3;--line:#2A3B4D;--teal:#2CC5DC;--teal-ink:#7FDDEB;--orange:#FFAA33;--orange-ink:#FFC170;--tint:#173640;--warn:#2D2414;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1923;--card:#172433;--fg:#E8EEF4;--mute:#9DB0C3;--line:#2A3B4D;--teal:#2CC5DC;--teal-ink:#7FDDEB;--orange:#FFAA33;--orange-ink:#FFC170;--tint:#173640;--warn:#2D2414;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body)}
+.wrap{max-width:1240px;margin:0 auto;padding-block:36px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.kick{margin:0 0 8px;font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--teal-ink)}
+h1{margin:0 0 10px;font:700 clamp(26px,3.6vw,36px)/1.15 var(--display)}
+.lead{margin:0 0 22px;max-width:70ch;color:var(--mute);font-size:17px}
+h2{margin:44px 0 14px;font:700 22px var(--display)}
+
+/* Barre d'outils de la maquette */
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:7px;font:600 13px var(--display);color:var(--mute);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.dot-new{background:var(--orange)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+/* Maquette du site */
+.site{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#E3F6FA,#F3FAFC 60%,#fff);min-height:560px;box-shadow:0 20px 50px -30px rgba(24,37,52,.4)}
+.sh{display:flex;align-items:center;gap:22px;padding:14px 22px;background:var(--site-bg);border-bottom:1px solid var(--site-line);color:var(--site-fg)}
+.sh .logo{height:30px;width:auto;flex:none}
+.nav{display:flex;gap:4px;flex:1;min-width:0;font:500 15px var(--display)}
+.nav button,.nav a{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:6px;border:0;background:none;color:var(--site-fg);font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+.nav button[aria-expanded="true"]{background:var(--site-hover);color:var(--site-teal)}
+.nav button::after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.nav button[aria-expanded="true"]::after{transform:rotate(-135deg) translate(-2px,0)}
+.octo{font-weight:600}
+.tag{padding:2px 8px;border-radius:5px;background:#FFF1DC;color:#B86A00;font:700 10px var(--display);letter-spacing:.04em;text-transform:uppercase}
+.sh .right{display:flex;align-items:center;gap:10px;font:600 14px var(--display)}
+.lang{color:var(--site-mute)}.lang b{color:var(--site-teal)}
+.b{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:6px;font:600 14px var(--display);white-space:nowrap}
+.b.o{border:1.5px solid var(--site-teal);color:var(--site-teal);background:#fff}.b.p{background:var(--site-teal);color:#fff}
+.panel{position:absolute;left:22px;right:22px;top:74px;background:var(--site-bg);color:var(--site-fg);border:1px solid var(--site-line);border-radius:12px;box-shadow:0 18px 40px -18px rgba(24,37,52,.35);padding:22px 26px}
+.panel[hidden]{display:none!important}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.col-h{display:flex;gap:10px;align-items:center;margin-bottom:12px;font:600 15px/1.3 var(--display);color:var(--site-fg);text-decoration:none}
+.ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--site-hover);color:var(--site-teal)}
+.ic svg{width:20px;height:20px}
+.col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px;color:#3D4F63}
+.col li{display:flex;align-items:flex-start;gap:6px}
+.new{position:relative}
+.new::after{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--orange)}
+.pfoot{display:flex;gap:26px;margin-top:20px;padding-top:14px;border-top:1px solid var(--site-line);font:600 14px var(--display);color:var(--site-teal)}
+.sect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px}
+.si{display:flex;gap:12px;align-items:flex-start}
+.si .ic{background:none;width:26px;height:26px}
+.si .ic svg{width:24px;height:24px}
+.si:nth-child(odd) .ic{color:#016D7D}.si:nth-child(3n) .ic{color:#FF9C11}
+.si b{display:flex;gap:6px;font:600 14px/1.3 var(--display)}
+.si p{margin:3px 0 0;font-size:13px;color:var(--site-mute)}
+.all{display:flex;justify-content:center;margin-top:18px;padding-top:12px;border-top:1px solid var(--site-line);font:600 14px var(--display)}
+.res{max-width:none}
+#p-res{left:auto;right:330px;width:380px}
+#p-who{left:auto;right:120px;width:min(980px,calc(100% - 44px))}
+.res .si{padding:6px 0}
+.res .si .ic{color:var(--site-teal)!important}
+.res .si:nth-child(4) .ic{color:#FF9C11!important}
+.hero-ghost{padding:300px 40px 40px;font:800 44px/1.1 var(--display);color:#cbd9e2}
+
+/* Revue */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card .fb{margin:0 0 10px;font-size:14px;color:var(--mute);font-style:italic}
+.card h3{margin:0 0 6px;font:600 16px var(--display)}
+.card p{margin:0;font-size:15px}
+.st{display:inline-block;margin-top:10px;padding:2px 10px;border-radius:999px;font:700 11px var(--display);letter-spacing:.03em}
+.st.ok{background:var(--tint);color:var(--teal-ink)}.st.todo{background:var(--warn);color:var(--orange-ink)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--mute);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.u{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+tr.h td{background:var(--tint);font:600 13px var(--display)}
+.flag{color:var(--orange-ink);font-weight:700}
+ol.steps{padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:80ch}
+code{font-size:.9em;padding:1px 5px;border-radius:4px;background:var(--tint)}
+
+@media (max-width:1100px){
+  .sh{flex-wrap:wrap;gap:10px 16px}.sh .right{display:none}
+  .nav{order:3;flex-basis:100%;overflow-x:auto}
+  .panel,#p-res,#p-who{position:static;margin:12px;box-shadow:none;width:auto}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-ghost{display:none}.site{min-height:0}
+}
+@media (max-width:620px){
+  .cols,.sect{grid-template-columns:1fr}
+  .panel{padding:16px}
+  .res{max-width:none}
+}
+</style>
+
+<div class="wrap">
+  <p class="kick">Site flatchr.io · navigation</p>
+  <h1>Menu Flatchr v2</h1>
+  <p class="lead">Vos 5 retours appliqués au menu actuel. Cliquez sur les entrées pour ouvrir chaque sous-menu et passez de FR à EN pour vérifier la traduction.</p>
+
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Langue"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    <div class="legend"><span><i class="dot-new"></i>Nouveau ou modifié</span></div>
+  </div>
+
+  <div class="site">
+    <div class="sh">
+      <img class="logo" src="data:image/png;base64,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" alt="Flatchr" width="301" height="91">
+      <nav class="nav" aria-label="Maquette du menu" id="nav"></nav>
+      <div class="right"><span class="lang" id="langsw"></span><span class="b o" id="login"></span><span class="b p" id="demo"></span></div>
+    </div>
+    <div class="panel" id="p-features"></div>
+    <div class="panel" id="p-who" hidden></div>
+    <div class="panel" id="p-res" hidden></div>
+    <div class="hero-ghost" aria-hidden="true" id="ghost"></div>
+  </div>
+
+  <h2>Ce qui change</h2>
+  <div class="grid">
+    <div class="card"><p class="fb">« Le badge IA n'apporte pas grand-chose »</p><h3>Badges « IA » retirés</h3><p>Plus de badge sur Matching de CV, Agenda partagé et Fonctionnalités IA. Seul le badge « Agent IA » d'OCTO reste, au 1er niveau.</p><span class="st ok">Prêt</span></div>
+    <div class="card"><p class="fb">« Il manque des pages dans Recruter avec vos managers »</p><h3>2 entrées ajoutées</h3><p><b>Droits et rôles</b> (droits granulaires par manager, site ou offre) et <b>Validation des recrutements</b> (la DAR : demande d'autorisation de recrutement).</p><span class="st todo">2 pages à créer</span></div>
+    <div class="card"><p class="fb">« Afficher 9 secteurs, 3 par colonne »</p><h3>Pour qui ? sur 3 colonnes</h3><p>Les 5 actuels + Transport et logistique, Industrie, BTP, Services à la personne. Toutes ces pages FR existent déjà.</p><span class="st todo">4 accroches à valider</span></div>
+    <div class="card"><p class="fb">« Le logo Clients n'est pas ok »</p><h3>Nouvelle icône Clients</h3><p>L'actuelle est une image PNG qui s'affiche en rond plein. Remplacée par une icône au même trait que les autres (poignée de main).</p><span class="st ok">Prêt · SVG fourni</span></div>
+    <div class="card"><p class="fb">« Le menu n'est pas traduit en EN »</p><h3>Menu EN aligné sur le FR</h3><p>La version EN affiche encore l'ancien menu (Products, Features, Customers…). Toute la traduction est dans le tableau ci-dessous.</p><span class="st todo">À saisir dans HubSpot</span></div>
+  </div>
+
+  <h2>À valider avant la mise en ligne</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Point</th><th>Proposition</th><th>Pourquoi</th></tr></thead>
+    <tbody>
+      <tr><td>Page « Droits et rôles »</td><td>À créer : <code>/gestion-droits-roles-recrutement</code></td><td>Aucune page existante. En attendant, lien vers <code>/use-case/collaborer-ensemble</code> pour éviter une 404.</td></tr>
+      <tr><td>Page « Validation des recrutements »</td><td>À créer : <code>/demande-autorisation-recrutement</code></td><td>La DAR est citée dans le catalogue produit Notion (atelier « Mieux impliquer les managers »). Même lien d'attente.</td></tr>
+      <tr><td>Accroches des 4 nouveaux secteurs</td><td>Rédigées par moi, voir le tableau EN/FR</td><td>À relire par Cynthia.</td></tr>
+      <tr><td>Franchises et réseaux</td><td>Gardé parmi les 9</td><td>Votre page Notion le classe en « organisation », pas en secteur. Si vous préférez 9 vrais secteurs, remplacez-le par Petite enfance (page existante).</td></tr>
+      <tr><td>Pages sans version EN</td><td>Lien vers la page FR</td><td>OCTO, Évaluer (catégorie), Franchises, Transport, Industrie, BTP, Livres blancs, Blog.</td></tr>
+      <tr><td>Bonus repéré</td><td>Supprimer le lien vide « Fonctionnalités » des ressources</td><td>Déjà noté dans Notion (« lien vide »), toujours présent dans le code du menu en ligne.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Traduction FR → EN</h2>
+  <div class="tbl"><table id="tr"><thead><tr><th>FR</th><th>EN</th><th>Lien EN</th></tr></thead><tbody></tbody></table></div>
+
+  <h2>Mise en œuvre dans HubSpot</h2>
+  <ol class="steps">
+    <li>Le menu vient du module global <b>header</b> du thème enfant (contenu global). Toute modif s'applique à toutes les pages.</li>
+    <li><b>Badges IA</b> : dans les colonnes Fonctionnalités, vider le champ « tag » des 3 liens concernés.</li>
+    <li><b>Recruter avec vos managers</b> : ajouter 2 éléments au répéteur de la colonne (texte + lien d'attente).</li>
+    <li><b>Pour qui ?</b> : passer la mise en page de <code>two-col</code> à 3 colonnes, ajouter 4 éléments, importer les icônes <code>truck</code>, <code>building-factory-2</code>, <code>crane</code>, <code>home-heart</code>. Le passage à 3 colonnes demande sans doute une petite retouche CSS du module : à confier à Martin ou Damien.</li>
+    <li><b>Clients</b> : remplacer l'image par <code>heart-handshake.svg</code>.</li>
+    <li><b>EN</b> : les pages EN utilisent un autre header (ancien menu). Soit on met à jour ce header EN, soit le module unique affiche les libellés selon la langue de la page. À trancher avec Damien : la 2ᵉ option évite de maintenir deux menus.</li>
+  </ol>
+  <p style="color:var(--mute);font-size:14px">Icônes prêtes à importer (SVG, couleurs Flatchr) : dépôt GitHub, dossier <code>menu-flatchr/icones-hubspot/</code>.</p>
+</div>
+
+<script>
+var ICONS={"crane": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M6 21h6\" /> <path d=\"M9 21v-18l-6 6h18\" /> <path d=\"M9 3l10 6\" /> <path d=\"M17 9v4a2 2 0 1 1 -2 2\" /> </svg>", "home-heart": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M21 12l-9 -9l-9 9h2v7a2 2 0 0 0 2 2h6\" /> <path d=\"M9 21v-6a2 2 0 0 1 2 -2h2c.39 0 .754 .112 1.061 .304\" /> <path d=\"M19 21.5l2.518 -2.58a1.74 1.74 0 0 0 0 -2.413a1.627 1.627 0 0 0 -2.346 0l-.168 .172l-.168 -.172a1.627 1.627 0 0 0 -2.346 0a1.74 1.74 0 0 0 0 2.412l2.51 2.59z\" /> </svg>", "user-search": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /> <path d=\"M6 21v-2a4 4 0 0 1 4 -4h1.5\" /> <path d=\"M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M20.2 20.2l1.8 1.8\" /> </svg>", "clipboard-check": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /> <path d=\"M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z\" /> <path d=\"M9 14l2 2l4 -4\" /> </svg>", "users-group": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1\" /> <path d=\"M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M17 10h2a2 2 0 0 1 2 2v1\" /> <path d=\"M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M3 13v-1a2 2 0 0 1 2 -2h2\" /> </svg>", "stethoscope": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M6 4h-1a2 2 0 0 0 -2 2v3.5h0a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1\" /> <path d=\"M8 15a6 6 0 1 0 12 0v-3\" /> <path d=\"M11 3v2\" /> <path d=\"M6 3v2\" /> <path d=\"M20 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> </svg>", "building-store": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M3 21l18 0\" /> <path d=\"M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4\" /> <path d=\"M5 21l0 -10.15\" /> <path d=\"M19 21l0 -10.15\" /> <path d=\"M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4\" /> </svg>", "truck": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M5 17h-2v-11a1 1 0 0 1 1 -1h9v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5\" /> </svg>", "file-text": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z\" /> <path d=\"M9 9l1 0\" /> <path d=\"M9 13l6 0\" /> <path d=\"M9 17l6 0\" /> </svg>", "shopping-bag": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304z\" /> <path d=\"M9 11v-5a3 3 0 0 1 6 0v5\" /> </svg>", "chart-bar": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M4 20h14\" /> </svg>", "folders": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M9 4h3l2 2h5a2 2 0 0 1 2 2v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M17 17v2a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2h2\" /> </svg>", "book": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0\" /> <path d=\"M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0\" /> <path d=\"M3 6l0 13\" /> <path d=\"M12 6l0 13\" /> <path d=\"M21 6l0 13\" /> </svg>", "car": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5\" /> </svg>", "route": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /> <path d=\"M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z\" /> <path d=\"M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5\" /> </svg>", "heart-handshake": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" /> <path d=\"M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25\" /> <path d=\"M12.5 15.5l2 2\" /> <path d=\"M15 13l2 2\" /> </svg>", "briefcase": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M3 7m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z\" /> <path d=\"M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2\" /> <path d=\"M12 12l0 .01\" /> <path d=\"M3 13a20 20 0 0 0 18 0\" /> </svg>", "building-factory-2": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M3 21h18\" /> <path d=\"M5 21v-12l5 4v-4l5 4h4\" /> <path d=\"M19 21v-8l-1.436 -9.574a.5 .5 0 0 0 -.495 -.426h-1.145a.5 .5 0 0 0 -.494 .418l-1.43 8.582\" /> <path d=\"M9 17h1\" /> <path d=\"M14 17h1\" /> </svg>", "tools-kitchen-2": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12zm0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3\" /> </svg>"};
+var NOT_EN=' <span class="flag" title="Pas de version EN">(FR)</span>';
+var M={
+ fr:{nav:['Fonctionnalités','Pour qui ?','Tarifs','Nos ressources'],agent:'Agent IA',login:'Se connecter',demo:'Demander une démo',lang:'<b>FR</b> | EN',ghost:'L’outil de recrutement version terrain',
+  cols:[
+   ['user-search','Attirer et sourcer',[['Multi-diffusion'],['Sourcing (Flatchr Go)'],['Site carrière'],['CVthèque']]],
+   ['folders','Gérer vos candidatures',[['Gestion des candidatures'],['Messagerie']]],
+   ['clipboard-check','Évaluer vos candidats',[['Évaluation'],['Matching de CV (Flatchr Fit)'],['Tests de personnalité (Flatchr Skills)']]],
+   ['users-group','Recruter avec vos managers',[['App mobile'],['Agenda partagé'],['Droits et rôles',1],['Validation des recrutements',1]]],
+   ['chart-bar','Automatiser et piloter',[['Reporting'],['Fonctionnalités IA']]]],
+  foot:['Toutes nos fonctionnalités →','Toutes nos intégrations →'],
+  sect:[['car','Automobile','Recrutez les meilleurs profils techniques'],['stethoscope','Santé et médico-social','Faites face à la pénurie de soignants'],['tools-kitchen-2','Tourisme, hôtellerie et restauration','Recrutez vite pendant vos pics d’activité'],
+   ['shopping-bag','Retail, commerce et distribution','Anticipez vos pics de recrutement'],['building-store','Franchises et réseaux','Recrutez dans tout votre réseau'],['truck','Transport et logistique','Recrutez chauffeurs et préparateurs toute l’année',1],
+   ['building-factory-2','Industrie','Attirez les profils de production',1],['crane','BTP','Recrutez pour vos chantiers, même en tension',1],['home-heart','Services à la personne','Trouvez vite des intervenants fiables',1]],
+  all:'Tous les secteurs d’activité →',
+  res:[['file-text','Blog','Conseils pour recruteurs'],['book','Livres blancs / Webinars','Guides RH essentiels'],['heart-handshake','Clients','Ils recrutent avec Flatchr',1],['route','Feuille de route','Suivez nos dernières évolutions'],['briefcase','Sites emploi','Tous nos partenaires de diffusion']]},
+ en:{nav:['Features','Who is it for?','Pricing','Resources'],agent:'AI Agent',login:'Login',demo:'Get a demo',lang:'FR | <b>EN</b>',ghost:'The recruiting software built for frontline teams',
+  cols:[
+   ['user-search','Attract and source',[['Multiposting'],['Sourcing (Flatchr Go)'],['Career site'],['Talent pool']]],
+   ['folders','Manage applications',[['Application management'],['Messaging']]],
+   ['clipboard-check','Assess candidates',[['Assessment'],['CV matching (Flatchr Fit)'],['Personality tests (Flatchr Skills)']]],
+   ['users-group','Hire with your managers',[['Mobile app'],['Shared calendar'],['Roles and permissions',1],['Hiring approvals',1]]],
+   ['chart-bar','Automate and track',[['Reporting'],['AI features']]]],
+  foot:['All features →','All integrations →'],
+  sect:[['car','Automotive','Hire the best technical talent'],['stethoscope','Healthcare and social care','Tackle the shortage of care workers'],['tools-kitchen-2','Hospitality and food service','Hire fast during peak seasons'],
+   ['shopping-bag','Retail and distribution','Plan ahead for hiring peaks'],['building-store','Franchises and networks','Hire across your whole network'],['truck','Transport and logistics','Hire drivers and warehouse staff all year',1],
+   ['building-factory-2','Manufacturing','Attract production talent',1],['crane','Construction','Staff your sites, even in short supply',1],['home-heart','Home care services','Find reliable carers fast',1]],
+  all:'All industries →',
+  res:[['file-text','Blog','Tips for recruiters'],['book','White papers / Webinars','Essential HR guides'],['heart-handshake','Customers','They hire with Flatchr',1],['route','Roadmap','Follow our latest updates'],['briefcase','Job sites','All our posting partners']]}
+};
+var URLS={cols:[['/en/use-case/attract-candidate',['/en/multiposting-job-offers','/en/sourcing','/en/career-site','/en/pool']],['/en/use-case/manage-your-applications',['/en/ats','/en/messaging']],['/evaluation-candidat*',['/en/assessment','/en/cv-matching-ai-flatchr-fit','/en-gb/evaluation-candidats-test-personnalite']],['/en/use-case/collaborate-together',['/en/mobile-application','/en/shared-calendar-interview-scheduling','à créer','à créer']],['/en/use-case/simplify-recruitment',['/en/reporting','/en/fonctionnalit%C3%A9es-ia-flatchr']]],
+ foot:['/en/features','/en/marketplace'],
+ sect:['/en/ats-recruiting-automotive-industry','/en/healthcare-social-care-applicant-tracking-system-recruiting','/en/ats-hospitality-industry-food-service','/en/ats-recruiting-retail-industry','/logiciel-de-recrutement-ats-franchise-reseaux*','/ats-recrutement-transport-logistique*','/ats-recrutement-secteur-industrie*','/ats-recrutement-secteur-btp*','/en/ats-recruiting-personal-care-services'],
+ all:'/en/ats-for-frontline-industries',res:['/blog*','/resources*','/en/customers','roadmap.flatchr.io','/en/jobboard'],top:['—','/agent-ia-recrutement*','—','/en/pricing','—']};
+function e(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function ic(n){return '<span class="ic" aria-hidden="true">'+(ICONS[n]||'')+'</span>'}
+var lang='fr',open='features';
+function render(){
+  var d=M[lang];
+  document.getElementById('nav').innerHTML=
+    '<button type="button" data-p="features">'+d.nav[0]+'</button>'+
+    '<a href="#" class="octo" onclick="return false">OCTO <span class="tag">'+d.agent+'</span></a>'+
+    '<button type="button" data-p="who">'+d.nav[1]+'</button>'+
+    '<a href="#" onclick="return false">'+d.nav[2]+'</a>'+
+    '<button type="button" data-p="res">'+d.nav[3]+'</button>';
+  document.getElementById('langsw').innerHTML=d.lang;
+  document.getElementById('login').textContent=d.login;document.getElementById('demo').textContent=d.demo;
+  document.getElementById('ghost').textContent=d.ghost;
+  document.getElementById('p-features').innerHTML='<div class="cols">'+d.cols.map(function(c){
+    return '<div class="col"><span class="col-h">'+ic(c[0])+e(c[1])+'</span><ul>'+c[2].map(function(l){return '<li'+(l[1]?' class="new"':'')+'>'+e(l[0])+'</li>'}).join('')+'</ul></div>'}).join('')+
+    '</div><div class="pfoot"><span>'+d.foot[0]+'</span><span>'+d.foot[1]+'</span></div>';
+  document.getElementById('p-who').innerHTML='<div class="sect">'+d.sect.map(function(s){
+    return '<div class="si">'+ic(s[0])+'<div><b'+(s[3]?' class="new"':'')+'>'+e(s[1])+'</b><p>'+e(s[2])+'</p></div></div>'}).join('')+'</div><div class="all">'+d.all+'</div>';
+  document.getElementById('p-res').innerHTML='<div class="res">'+d.res.map(function(s){
+    return '<div class="si">'+ic(s[0])+'<div><b'+(s[3]?' class="new"':'')+'>'+e(s[1])+'</b><p>'+e(s[2])+'</p></div></div>'}).join('')+'</div>';
+  [].forEach.call(document.querySelectorAll('.nav button'),function(b){
+    var on=b.getAttribute('data-p')===open; b.setAttribute('aria-expanded',on);
+    b.onclick=function(){open=(open===b.getAttribute('data-p'))?null:b.getAttribute('data-p');show();};
+  });
+  show();
+}
+function show(){
+  ['features','who','res'].forEach(function(p){document.getElementById('p-'+p).hidden=open!==p});
+  [].forEach.call(document.querySelectorAll('.nav button'),function(b){b.setAttribute('aria-expanded',b.getAttribute('data-p')===open)});
+}
+[].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.onclick=function(){lang=b.getAttribute('data-lang');
+  [].forEach.call(document.querySelectorAll('[data-lang]'),function(x){x.setAttribute('aria-pressed',x===b)});render();}});
+function u(x){ if(x==='à créer') return '<span class="flag">page à créer</span>'; return x.slice(-1)==='*'? e(x.slice(0,-1))+NOT_EN : e(x); }
+var rows=[],F=M.fr,EN=M.en;
+function row(a,b,c,h){rows.push('<tr'+(h?' class="h"':'')+'><td>'+e(a)+'</td><td>'+e(b)+'</td><td class="u">'+c+'</td></tr>')}
+row('Fonctionnalités','Features','—',1);row('OCTO · Agent IA','OCTO · AI Agent',u(URLS.top[1]));row('Tarifs','Pricing',u('/en/pricing'));
+row('Se connecter','Login','app.flatchr.io/login');row('Demander une démo','Get a demo','/en/demo');
+F.cols.forEach(function(c,i){row(c[1],EN.cols[i][1],u(URLS.cols[i][0]),1);c[2].forEach(function(l,j){row('↳ '+l[0],'↳ '+EN.cols[i][2][j][0],u(URLS.cols[i][1][j]))})});
+row(F.foot[0],EN.foot[0],u(URLS.foot[0]));row(F.foot[1],EN.foot[1],u(URLS.foot[1]));
+row('Pour qui ?','Who is it for?','—',1);
+F.sect.forEach(function(s,i){row(s[1]+' · '+s[2],EN.sect[i][1]+' · '+EN.sect[i][2],u(URLS.sect[i]))});
+row(F.all,EN.all,u(URLS.all));
+row('Nos ressources','Resources','—',1);
+F.res.forEach(function(s,i){row(s[1]+' · '+s[2],EN.res[i][1]+' · '+EN.res[i][2],u(URLS.res[i]))});
+document.querySelector('#tr tbody').innerHTML=rows.join('');
+render();
+</script>
