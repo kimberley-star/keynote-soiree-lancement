@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refonte page Tarifs Flatchr</title>
+<meta name="claude:search" content="Maquette de refonte d'une page tarifs pour un logiciel de recrutement. La page explique comment le prix est construit (socle, pack, usage, services), compare mensuel et annuel, détaille le parcours d'onboarding en étapes et propose un estimateur de configuration avec FAQ. Style site web SaaS en cyan, bleu nuit et orange, avec des notes de refonte en bas de page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap">
+<style>
+/* VOICE occasion : page de vente SaaS, conviviale et claire (ton Flatchr : direct, terrain)
+   IDEA une offre qui s'assemble comme des briques : socle + pack + usage + services
+   PICTURE pile de briques illustrée qui construit "votre offre", puis la route de l'onboarding en stations
+   COLOUR cyan Flatchr dominant, bleu nuit en support, orange en accent CTA
+   TYPE Poppins (titres) + Lato (texte), charte Flatchr
+   LAYOUT hero titre + pile ; bandes pleine largeur ; téléphone : titre, pile, CTA */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121c28);--ink:light-dark(#182534,#eef6f8);--soft:light-dark(#4b5d70,#a9bccb);--cy:#01AEC8;--cy2:light-dark(#019BB2,#01BEDA);--cy3:#016D7D;--cyl:light-dark(#e6f9fc,#13303a);--navy:#182534;--navy2:#2B435E;--or:#FF9C11;--orl:light-dark(#FFECD1,#3a2a12);--line:light-dark(#dbe6ec,#2a3a4b);--card:light-dark(#ffffff,#18253a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.lead{font-size:18px;color:var(--soft);max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Poppins,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.or{background:var(--or);color:#182534}
+.btn.or:hover{background:#ffad3d}
+.btn.gh{border-color:currentColor;background:transparent;color:inherit}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.mock{background:var(--navy);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{font:700 24px Poppins,sans-serif;color:var(--cy2);text-decoration:none;margin-right:auto}
+nav .lk{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px}
+nav .lk a{text-decoration:none;color:var(--soft)}
+nav .lk a.on{color:var(--ink);font-weight:700}
+.hero{background:var(--cyl)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:15px;color:var(--soft)}
+.chips span::before{content:"✓ ";color:var(--cy2);font-weight:700}
+.stack{display:grid;gap:10px}
+.brick{border-radius:18px;padding:16px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.brick b{font:600 17px Poppins,sans-serif}
+.brick small{grid-column:2;font-size:14px;opacity:.9}
+.brick i{grid-row:span 2;font-style:normal;font:700 15px Poppins,sans-serif;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22)}
+.b1{background:var(--cy3);color:#fff}.b2{background:var(--cy);color:#06222a;margin-inline:18px}.b3{background:var(--or);color:#182534;margin-inline:36px}.b4{background:var(--navy2);color:#fff;margin-inline:54px}
+.b2 i,.b3 i{background:rgba(255,255,255,.45)}
+.total{margin-top:6px;text-align:center;font:600 15px Poppins,sans-serif;color:var(--soft)}
+.proof{display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.proof .logos{display:flex;flex-wrap:wrap;gap:10px 28px;font:600 17px Poppins,sans-serif;color:var(--soft)}
+.proof .note{font-size:15px}
+.proof .note b{font:700 22px Poppins,sans-serif;color:var(--cy2)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card .tag{align-self:flex-start;font:600 13px Poppins,sans-serif;padding:4px 10px;border-radius:999px}
+.card ul{margin:0;padding-left:18px;font-size:15px;color:var(--soft)}
+.card li{margin:3px 0}
+.vary{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.vary span{background:var(--cyl);border-radius:999px;padding:8px 14px;font-size:15px}
+.vary strong{margin-right:6px}
+.cmp{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px}
+.cmp th,.cmp td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{font:600 17px Poppins,sans-serif}
+.cmp thead th:nth-child(3){background:var(--cy3);color:#fff;border-radius:14px 14px 0 0}
+.cmp td:nth-child(3){background:var(--cyl);font-weight:700}
+.cmp td:first-child{color:var(--soft)}
+.reco{font:600 12px Poppins,sans-serif;background:var(--or);color:#182534;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.ob{background:var(--navy);color:#fff}
+.ob .lead{color:#b9cad8}
+.route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:40px}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:23px;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--cy) 0 50%,var(--or) 50% 100%)}
+.st{position:relative;display:flex;flex-direction:column;gap:8px}
+.dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 18px Poppins,sans-serif;background:#fff;color:var(--navy);border:5px solid var(--cy)}
+.st.after .dot{border-color:var(--or)}
+.st .when{font:600 13px Poppins,sans-serif;color:var(--cy)}
+.st.after .when{color:var(--or)}
+.st p{font-size:15px;color:#c9d6e2}
+.phase{display:flex;justify-content:space-between;margin-top:26px;font:600 14px Poppins,sans-serif;color:#b9cad8;gap:12px;flex-wrap:wrap}
+.inc{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.inc span{border:1px solid #3f6188;border-radius:999px;padding:7px 14px;font-size:15px}
+.est .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+form{display:grid;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+label{font:600 15px Poppins,sans-serif;display:block;margin-bottom:6px}
+select{width:100%;font:16px Lato,sans-serif;min-height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.tg{display:flex;gap:10px;align-items:center;font-size:16px}
+.tg input{width:22px;height:22px;accent-color:var(--cy3)}
+.res{background:var(--cyl);border-radius:20px;padding:26px;position:sticky;top:20px}
+.res h3{font-size:22px}
+.res .stack{margin-top:16px}
+.res .brick{box-shadow:none;margin-inline:0}
+.res .why{margin-top:14px;font-size:15px;color:var(--soft)}
+.res .ok{margin-top:14px;font-weight:700;color:var(--cy3)}
+.roi{background:var(--orl)}
+.roi .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:24px;align-items:center}
+.big{font:700 clamp(40px,6vw,64px)/1 Poppins,sans-serif;color:var(--ink)}
+.roi p{color:var(--soft);margin-top:6px}
+.faq .wrap{max-width:860px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;font:600 18px Poppins,sans-serif;padding:16px 36px 16px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;color:var(--cy2)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 18px;color:var(--soft)}
+.final{background:var(--cy);color:#06222a;text-align:center}
+.final .cta{justify-content:center}
+.final .btn.gh{color:#06222a}
+footer{background:var(--navy);color:#b9cad8;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.notes{background:light-dark(#fff8ec,#1d1a14);border-top:4px dashed var(--or)}
+.notes .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:22px}
+.notes h3{margin-bottom:8px}
+.notes ul{margin:0;padding-left:18px;font-size:15px}
+.notes li{margin:5px 0}
+.flag{color:#d17a00;font-weight:700}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px}.route::before{display:none}.notes .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero .wrap,.est .wrap{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+@media(max-width:600px){.grid4{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr)}.st{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px}.st .dot{grid-row:span 3}.b2{margin-inline:10px}.b3{margin-inline:20px}.b4{margin-inline:30px}.cmp{font-size:14px}.cmp th,.cmp td{padding:10px 8px}nav .lk{display:none}}
+@media(prefers-reduced-motion:no-preference){.hero .brick{animation:up .6s both}.hero .b2{animation-delay:.12s}.hero .b3{animation-delay:.24s}.hero .b4{animation-delay:.36s}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+</style>
+</head>
+<body>
+<div class="mock">Maquette de refonte · contenu à valider avant intégration HubSpot · notes en bas de page</div>
+<nav>
+  <a class="logo" href="#top">flatchr</a>
+  <div class="lk"><a href="#construire">Votre tarif</a><a href="#formules">Mensuel ou annuel</a><a href="#onboarding">Onboarding</a><a href="#estimer">Estimer</a><a href="#faq">FAQ</a></div>
+  <a class="btn gh" href="#estimer" style="min-height:42px">Demander une démo</a>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Un tarif qui suit votre organisation, pas l'inverse</h1>
+      <p class="lead">Un socle complet pour tous, un pack adapté à votre façon de recruter, et un usage ajusté à votre volume réel. Vous payez ce qui vous sert, sans frais cachés.</p>
+      <div class="cta">
+        <a class="btn or" href="#estimer">Estimer ma configuration</a>
+        <a class="btn gh" href="#essai">Essayer 14 jours gratuitement</a>
+      </div>
+      <div class="chips"><span>Déploiement et formation inclus</span><span>Support en France, réponse en moins de 5 min</span><span>Mensuel sans engagement</span></div>
+    </div>
+    <div aria-label="Comment se construit votre offre">
+      <div class="stack">
+        <div class="brick b4"><i>4</i><b>Services à la carte</b><small>Si votre besoin dépasse le standard</small></div>
+        <div class="brick b3"><i>3</i><b>L'usage, au réel</b><small>SMS, viviers, analyse IA selon votre volume</small></div>
+        <div class="brick b2"><i>2</i><b>Un pack selon votre organisation</b><small>Performance, réseau multi-sites ou exigences SI</small></div>
+        <div class="brick b1"><i>1</i><b>Le socle Flatchr</b><small>Tout l'ATS, commun à tous nos clients</small></div>
+      </div>
+      <p class="total">= votre offre, construite avec vous en un rendez-vous</p>
+    </div>
+  </div>
+</header>
+
+<section class="band proof" aria-label="Ils nous font confiance">
+  <div class="logos"><span>Toyota</span><span>Generali</span><span>Pokawa</span><span>Vincennes</span><span>Aroma-Zone</span></div>
+  <p class="note"><b>4,7/5</b> sur plus de 75 avis · plus de 3 000 entreprises équipées</p>
+</section>
+
+<section class="band" id="construire">
+  <div class="wrap">
+    <h2>Comment se construit votre tarif</h2>
+    <p class="lead">Pas de grille à 3 colonnes où il manque toujours la fonctionnalité qu'il vous faut. Chaque offre part du même socle et s'ajuste à votre réalité terrain.</p>
+    <div class="grid4">
+      <article class="card">
+        <span class="tag" style="background:var(--cy3);color:#fff">1 · Socle</span>
+        <h3>Tout l'ATS, pour tout le monde</h3>
+        <ul><li>Multidiffusion sur plus de 160 jobboards</li><li>Site carrière premium</li><li>Kanban, tâches, rôles</li><li>Messages automatiques et prise de RDV</li><li>Parsing de CV et recherche par prompt</li><li>Statistiques de recrutement</li></ul>
+      </article>
+      <article class="card">
+        <span class="tag" style="background:var(--cy);color:#06222a">2 · Pack</span>
+        <h3>Le pack qui colle à votre organisation</h3>
+        <ul><li><b>Vous voulez gagner en efficacité</b> : tri, priorisation et IA pour décider plus vite</li><li><b>Vous recrutez en réseau</b> : sites, agences ou franchises autonomes, pilotés par le siège</li><li><b>Votre DSI a des exigences</b> : SSO, connexion SIRH, sécurité renforcée</li></ul>
+      </article>
+      <article class="card">
+        <span class="tag" style="background:var(--or);color:#182534">3 · Usage</span>
+        <h3>Vous payez ce que vous recrutez</h3>
+        <ul><li>SMS candidats</li><li>Viviers de talents</li><li>Analyse IA des candidatures</li></ul>
+        <p style="font-size:15px;color:var(--soft)">Vous recrutez plus que prévu ? Seul l'usage évolue, jamais votre pack.</p>
+      </article>
+      <article class="card">
+        <span class="tag" style="background:var(--navy2);color:#fff">4 · Services</span>
+        <h3>Des experts quand vous en avez besoin</h3>
+        <ul><li>Onboarding premium</li><li>Formation de vos managers terrain</li><li>Ateliers RH : marque employeur, usage de l'IA</li><li>Site carrière sur mesure</li><li>Tableaux de bord avancés et connexion BI</li></ul>
+      </article>
+    </div>
+    <div class="vary"><strong>Ce qui fait varier votre prix :</strong><span>la taille de votre entreprise</span><span>le nombre de sites ou d'entités</span><span>vos exigences SI</span><span>votre volume d'usage</span></div>
+  </div>
+</section>
+
+<section class="band" id="formules" style="padding-top:0">
+  <div class="wrap">
+    <h2>Mensuel ou annuel : à vous de choisir</h2>
+    <p class="lead">Commencez en mensuel pour tester en conditions réelles, passez à l'annuel quand vous avez de la visibilité. Vos données vous suivent.</p>
+    <div class="scroll">
+      <table class="cmp">
+        <thead><tr><th></th><th>Mensuel</th><th>Annuel <span class="reco">Recommandé</span></th></tr></thead>
+        <tbody>
+          <tr><td>Pour qui</td><td>Recrutements ponctuels, besoins variables</td><td>Recrutement régulier, plusieurs sites ou équipes</td></tr>
+          <tr><td>Engagement</td><td>Sans engagement, résiliable à tout moment</td><td>12 mois, tarif préférentiel</td></tr>
+          <tr><td>Socle Flatchr complet</td><td>Inclus</td><td>Inclus</td></tr>
+          <tr><td>Offres d'emploi actives</td><td>Nombre limité</td><td>Illimitées</td></tr>
+          <tr><td>Packs organisation</td><td>–</td><td>Disponibles</td></tr>
+          <tr><td>Accompagnement</td><td>Formation de démarrage et support</td><td>Interlocuteur dédié, bilans à 6 mois et annuel</td></tr>
+          <tr><td>Déploiement, maintenance, restitution des données</td><td>Inclus</td><td>Inclus</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band ob" id="onboarding">
+  <div class="wrap">
+    <h2 style="color:#fff">De la première démo à vos premiers recrutements</h2>
+    <p class="lead">Un parcours balisé, avec un interlocuteur dédié à chaque étape. Vos managers terrain sont autonomes rapidement, les RH gardent la main.</p>
+    <div class="route">
+      <div class="st"><div class="dot">1</div><span class="when">Semaine 1</span><h3>On écoute</h3><p>30 minutes pour comprendre votre organisation, vos volumes et vos irritants.</p></div>
+      <div class="st"><div class="dot">2</div><span class="when">Semaine 1–2</span><h3>Démo sur mesure</h3><p>Une démonstration avec vos métiers et votre secteur, pas une démo générique.</p></div>
+      <div class="st"><div class="dot">3</div><span class="when">Semaine 2</span><h3>Votre offre</h3><p>Une proposition construite brique par brique, lisible et sans surprise.</p></div>
+      <div class="st after"><div class="dot">4</div><span class="when">Mois 1</span><h3>Paramétrage</h3><p>Plan de configuration, import de vos données, formation des administrateurs.</p></div>
+      <div class="st after"><div class="dot">5</div><span class="when">Mois 2–4</span><h3>Déploiement terrain</h3><p>Prise en main par vos managers, ajustements des process, premiers recrutements.</p></div>
+      <div class="st after"><div class="dot">6</div><span class="when">6 mois, puis chaque année</span><h3>Bilan et cap</h3><p>On mesure les résultats ensemble et on ajuste votre configuration.</p></div>
+    </div>
+    <div class="phase"><span>Avant signature : gratuit, sans engagement</span><span>Après signature : inclus dans votre abonnement</span></div>
+    <div class="inc"><span>Coaching de paramétrage</span><span>Support en moins de 5 min</span><span>Application mobile pour les managers</span><span>Conformité RGPD</span><span>Mises à jour continues</span></div>
+  </div>
+</section>
+
+<section class="band est" id="estimer">
+  <div class="wrap">
+    <div>
+      <h2>Estimez votre configuration en 30 secondes</h2>
+      <p class="lead" style="margin-bottom:22px">Quatre questions, et on vous montre l'offre qui correspond à votre organisation. Un expert vous envoie ensuite votre devis détaillé.</p>
+      <form id="f" novalidate>
+        <div><label for="size">Taille de votre entreprise</label><select id="size"><option value="s">Moins de 50 salariés</option><option value="m" selected>50 à 250 salariés</option><option value="l">250 à 1 000 salariés</option><option value="xl">Plus de 1 000 salariés</option></select></div>
+        <div><label for="sites">Nombre de sites, agences ou franchises</label><select id="sites"><option value="1">Un seul site</option><option value="5" selected>2 à 10</option><option value="20">11 à 50</option><option value="60">Plus de 50</option></select></div>
+        <div><label for="vol">Recrutements par an</label><select id="vol"><option value="lo">Moins de 20</option><option value="mid" selected>20 à 100</option><option value="hi">100 à 500</option><option value="xhi">Plus de 500</option></select></div>
+        <div class="tg"><input type="checkbox" id="si"><label for="si" style="margin:0;font:16px Lato,sans-serif">Ma DSI impose SSO ou connexion SIRH</label></div>
+        <button class="btn or" type="submit">Recevoir mon devis</button>
+      </form>
+    </div>
+    <aside class="res" aria-live="polite">
+      <h3 id="rt">Votre configuration recommandée</h3>
+      <div class="stack" id="rs"></div>
+      <p class="why" id="rw"></p>
+      <p class="ok" id="rk" hidden></p>
+    </aside>
+  </div>
+</section>
+
+<section class="band roi">
+  <div class="wrap">
+    <div><div class="big">-40 %</div><p>de temps de recrutement pour une entreprise qui recrute environ 500 personnes par an</p></div>
+    <div><div class="big">100 k€</div><p>d'économies annuelles possibles sur ce même volume</p></div>
+    <div><div class="big">6 à 9</div><p>mois de salaire : le coût total d'un recrutement, coûts cachés compris</p></div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <h2 style="margin-bottom:16px">Vos questions sur nos tarifs</h2>
+    <details open><summary>Pourquoi vos prix ne sont-ils pas affichés ?</summary><p>Parce qu'un réseau de 40 franchises et une PME de 60 salariés n'ont pas les mêmes besoins. Plutôt qu'une grille qui vous ferait payer des fonctionnalités inutiles, on construit votre offre à partir du même socle et on vous l'explique ligne par ligne.</p></details>
+    <details><summary>Y a-t-il des frais en plus de l'abonnement ?</summary><p>Non. Déploiement, paramétrage, formation, maintenance, mises à jour et restitution de vos données sont inclus. Seuls les services à la carte que vous choisissez (atelier, site carrière sur mesure…) font l'objet d'un devis séparé.</p></details>
+    <details><summary>Que se passe-t-il si je recrute plus que prévu ?</summary><p>Votre pack ne change pas : seul l'usage (SMS, viviers, analyse IA) s'ajuste. Recruter plus, c'est une bonne nouvelle, pas une pénalité.</p></details>
+    <details><summary>Mensuel ou annuel, lequel choisir ?</summary><p>Le mensuel convient si vous recrutez ponctuellement : il est sans engagement. L'annuel est fait pour un recrutement régulier : tarif préférentiel, offres actives illimitées et accompagnement renforcé. Vous pouvez passer de l'un à l'autre à tout moment.</p></details>
+    <details><summary>Combien de temps pour être opérationnel ?</summary><p>Le paramétrage se fait dans le premier mois avec votre interlocuteur dédié. Vos managers terrain prennent ensuite l'outil en main au fil des premiers recrutements.</p></details>
+    <details id="essai"><summary>Puis-je tester avant de m'engager ?</summary><p>Oui, 14 jours d'essai gratuit, sans carte bancaire. Vous pouvez aussi demander une démo personnalisée avec un expert.</p></details>
+    <details><summary>Flatchr est-il adapté aux réseaux de franchises ?</summary><p>C'est notre spécialité. Chaque site recrute en autonomie, le siège garde une vision consolidée et des process harmonisés.</p></details>
+  </div>
+</section>
+
+<section class="band final">
+  <h2>Prêt à recruter version terrain ?</h2>
+  <div class="cta"><a class="btn or" href="#estimer" style="background:#182534;color:#fff">Estimer ma configuration</a><a class="btn gh" href="#essai">Essai gratuit 14 jours</a></div>
+</section>
+<footer class="band" style="padding-block:22px"><span>flatchr · Le recrutement version terrain</span><span>CGU · CGS · RGPD · Contact</span></footer>
+
+<section class="band notes" aria-label="Notes de refonte">
+  <div class="wrap">
+    <h2>Notes de refonte (interne, à retirer)</h2>
+    <div class="cols">
+      <div><h3>Diagnostic de la page actuelle</h3><ul>
+        <li>Un seul CTA « devis » : aucune étape intermédiaire pour un visiteur qui veut juste se situer.</li>
+        <li>Aucune explication de la logique de prix : le visiteur repart chercher ailleurs.</li>
+        <li>L'onboarding et l'accompagnement, nos vrais différenciants, sont absents.</li>
+        <li>L'essai 14 jours n'est visible que dans la FAQ.</li>
+      </ul></div>
+      <div><h3>Ce qui change</h3><ul>
+        <li>Logique « briques » inspirée de Taleez, sans aucun montant.</li>
+        <li>Parcours onboarding en 6 étapes, avant et après signature.</li>
+        <li>Estimateur 4 questions = formulaire HubSpot qualifiant (taille, sites, volume, SI) pour le SDR.</li>
+        <li>Double CTA : estimation (sales-led) + essai (PLG).</li>
+      </ul></div>
+      <div><h3>À valider</h3><ul>
+        <li><span class="flag">Durées</span> des étapes d'onboarding (à confirmer avec le CSM).</li>
+        <li><span class="flag">Wording des packs</span> : décrits par besoin, noms internes volontairement absents.</li>
+        <li>« Sans carte bancaire » pour l'essai : à confirmer.</li>
+        <li>Chiffres ROI repris de la page actuelle : source à documenter.</li>
+        <li>Réintégrer les 3 témoignages existants sous la bande logos.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const brick=(c,n,t,s)=>`<div class="brick ${c}"><i>${n}</i><b>${t}</b><small>${s}</small></div>`;
+const calc=()=>{
+  const size=$('size').value,sites=+$('sites').value,vol=$('vol').value,si=$('si').checked;
+  let pack,why;
+  if(si||size==='xl'){pack=['Pack sécurité & SI','SSO, connexion SIRH, gouvernance IT'];why='Votre DSI pose un cadre : on intègre Flatchr à votre système existant.'}
+  else if(sites>1){pack=['Pack réseau multi-sites',`Autonomie pour vos ${sites>50?'50+':sites===20?'11 à 50':'2 à 10'} sites, pilotage par le siège`];why='Vous recrutez en réseau : chaque site est autonome, le siège consolide.'}
+  else if(vol!=='lo'){pack=['Pack performance','Tri, priorisation et IA pour décider plus vite'];why='Votre volume justifie d\'outiller le tri et l\'évaluation.'}
+  else{pack=null;why='Le socle couvre vos besoins : idéal pour démarrer en mensuel, sans engagement.'}
+  const usage=vol==='lo'?'Enveloppe légère, ajustable':vol==='mid'?'Enveloppe standard selon vos recrutements':'Enveloppe dimensionnée sur votre volume';
+  $('rs').innerHTML=brick('b1','1','Socle Flatchr','Tout l\'ATS inclus')+(pack?brick('b2','2',pack[0],pack[1]):'')+brick('b3',pack?'3':'2','Usage',usage)+(size==='l'||size==='xl'||sites>=20?brick('b4',pack?'4':'3','Service conseillé','Onboarding premium + formation managers'):'');
+  $('rw').textContent=why+' Formule conseillée : '+(pack?'annuelle.':'mensuelle.');
+  $('rk').hidden=true;
+};
+['size','sites','vol','si'].forEach(id=>$(id).addEventListener('change',calc));
+$('f').addEventListener('submit',e=>{e.preventDefault();$('rk').textContent='Maquette : ce bouton ouvrira le formulaire HubSpot pré-rempli avec ces réponses.';$('rk').hidden=false});
+calc();
+}
+</script>
+</body>
+</html>
